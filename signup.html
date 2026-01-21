@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+
+    <!-- TailWind CSS CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+
+    <!-- Font Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="bg-gradient-to-br from-yellow-300 via-yellow-100 to-white m-5 p-5"
+    style="font-family: 'Poppins', sans-serif;">
+
+    <section id="container" class="flex flex-col gap-5 md:flex-row justify-around">
+
+        <div class="p-2 flex flex-col text-center gap-5 md:w-3/5">
+            <h1 class="text-3xl font-medium md:text-4xl">Welcome 👋</h1>
+            <p class="text-gray-600 md:text-xl">Your Style, Just a Login Away</p>
+
+            <div class="md:mx-auto md:w-7/12 drop-shadow-2xl">
+                <img src="./images/SignUp1.svg" alt="Login Image">
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-3 md:p-5 md:w-96 justify-center">
+
+            <label class="text-xl font-medium">Username</label>
+            <input id="username" type="text" placeholder="Enter your username"
+                class="p-3 border border-black rounded-2xl" oninput="validateForm()" required>
+
+            <p id="usernameError" class="text-sm text-red-600 hidden">
+                Username must be 3-20 characters (letters, numbers, underscore only)
+            </p>
+
+            <label class="text-xl font-medium">Email</label>
+            <input id="email" type="email" required placeholder="Enter your e-mail"
+                class="p-3 border border-black rounded-2xl" oninput="validateForm()">
+
+            <p id="emailError" class="text-sm text-red-600 hidden">
+                Enter a valid email address
+            </p>
+
+            <label class="text-xl font-medium mt-3">Password</label>
+            <input id="password" type="password" required placeholder="Enter your password"
+                class="p-3 border border-black rounded-2xl" oninput="validateForm()">
+
+            <p id="passwordError" class="text-sm text-red-500 hidden">
+                Password must be 8+ chars, include uppercase, lowercase, number & special character
+            </p>
+
+            <button id="loginBtn" onclick="signup()" disabled class="mt-6 p-3 font-medium border border-black rounded-3xl
+                bg-gray-300 cursor-not-allowed transition">
+                Login In
+            </button>
+
+        </div>
+    </section>
+
+    <script>
+        const usernameInput = document.getElementById("username");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const loginBtn = document.getElementById("loginBtn");
+
+        const emailError = document.getElementById("emailError");
+        const passwordError = document.getElementById("passwordError");
+        const usernameError = document.getElementById("usernameError");
+
+        function validateUsername(username) {
+            const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
+            return usernameRegex.test(username);
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePassword(password) {
+            const passwordRegex =
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            return passwordRegex.test(password);
+        }
+
+        function validateForm() {
+            const username = usernameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            let isValid = true;
+
+            // Username Validation
+            if (!validateUsername(username)) {
+                usernameError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                usernameError.classList.add("hidden");
+            }
+
+            // Email Validation
+            if (!validateEmail(email)) {
+                emailError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                emailError.classList.add("hidden");
+            }
+
+            // Password Validation
+            if (!validatePassword(password)) {
+                passwordError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                passwordError.classList.add("hidden");
+            }
+
+            // Button Enable / Disable
+            if (isValid) {
+                loginBtn.disabled = false;
+                loginBtn.classList.remove("bg-gray-300", "cursor-not-allowed");
+                loginBtn.classList.add("bg-yellow-300", "hover:bg-yellow-200");
+            } else {
+                loginBtn.disabled = true;
+                loginBtn.classList.add("bg-gray-300", "cursor-not-allowed");
+                loginBtn.classList.remove("bg-yellow-300", "hover:bg-yellow-200");
+            }
+        }
+
+        function signup() {
+            alert("SignUp successfully!");
+        }
+    </script>
+
+</body>
+
+</html>
